@@ -427,9 +427,10 @@
         }
 
         // Main node circle
+        const isLight = document.documentElement.getAttribute("light-mode") === "light";
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fillStyle = n.isCenter ? "#0b152d" : "#09101f";
+        ctx.fillStyle = n.isCenter ? (isLight ? "#e0f2fe" : "#0b152d") : (isLight ? "#ffffff" : "#09101f");
         ctx.fill();
         ctx.lineWidth = isHovered ? 3 : (n.isCenter ? 2.5 : 1.5);
         ctx.strokeStyle = n.color;
@@ -439,7 +440,7 @@
 
         // Label
         ctx.shadowBlur = 0;
-        ctx.fillStyle = isHovered ? "#ffffff" : "#e2e8f0";
+        ctx.fillStyle = isHovered ? (isLight ? "#0284c7" : "#ffffff") : (isLight ? "#0f172a" : "#e2e8f0");
         ctx.font = n.isCenter ? "bold 11px 'Poppins', sans-serif" : "600 11px 'Poppins', sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -447,7 +448,7 @@
         if (n.label.includes("\n")) {
           const lines = n.label.split("\n");
           ctx.fillText(lines[0], n.x, n.y - 7);
-          ctx.fillStyle = "#38bdf8";
+          ctx.fillStyle = isLight ? "#0284c7" : "#38bdf8";
           ctx.fillText(lines[1], n.x, n.y + 8);
         } else {
           ctx.fillText(n.label, n.x, n.y);

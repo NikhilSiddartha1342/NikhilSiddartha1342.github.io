@@ -892,3 +892,402 @@ html, body {
     display: none !important;
   }
 }
+/* ==========================================================================
+   PREMIUM LIGHT MODE THEME SYSTEM (html[light-mode="light"])
+   Crisp, modern, high-contrast engineering aesthetic
+   Backgrounds: Pure white & slate #f8fafc, #f1f5f9
+   Text: Deep slate #0f172a, #334155, #64748b
+   Accents: Vibrant Royal Blue #0284c7, #2563eb, #7c3aed
+   ========================================================================== */
+
+html[light-mode="light"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-card-hover: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-accent: rgba(2, 132, 199, 0.4);
+  --border-glow: rgba(2, 132, 199, 0.25);
+  --accent-cyan: #0284c7;
+  --accent-teal: #0d9488;
+  --accent-indigo: #4f46e5;
+  --accent-amber: #d97706;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Background Gradients & Spotlights */
+html[light-mode="light"] .cursor-spotlight {
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(99, 102, 241, 0.04) 45%, transparent 70%) !important;
+}
+
+html[light-mode="light"] .engineering-grid-bg {
+  background-image: 
+    linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px) !important;
+}
+
+/* Sticky Navbar in Light Mode */
+html[light-mode="light"] .navbar,
+html[light-mode="light"] .dark-theme {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+html[light-mode="light"] .brand-code {
+  color: #0284c7 !important;
+}
+
+html[light-mode="light"] .brand-name {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .navbar-nav .nav-link {
+  color: #334155 !important;
+}
+
+html[light-mode="light"] .navbar-nav .nav-link:hover,
+html[light-mode="light"] .navbar-nav .nav-link.current-link {
+  color: #0284c7 !important;
+}
+
+html[light-mode="light"] .hamburger_wrapper {
+  background: rgba(241, 245, 249, 0.95) !important;
+  border-color: rgba(2, 132, 199, 0.35) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+html[light-mode="light"] .first,
+html[light-mode="light"] .second,
+html[light-mode="light"] .third,
+html[light-mode="light"] .dark-theme .first,
+html[light-mode="light"] .dark-theme .second,
+html[light-mode="light"] .dark-theme .third {
+  background-color: #0284c7 !important;
+  box-shadow: 0 0 4px rgba(2, 132, 199, 0.4) !important;
+}
+
+html[light-mode="light"] .navbar-collapse {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Sections on Homepage & Shared Pages */
+html[light-mode="light"] section#about,
+html[light-mode="light"] section[style*="background: rgba(11, 15, 25"],
+html[light-mode="light"] section[style*="background: rgba(15, 23, 42"],
+html[light-mode="light"] section[style*="background: rgba(8, 13, 24"] {
+  background: #f1f5f9 !important;
+  border-top-color: rgba(15, 23, 42, 0.08) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Section Headings & Text */
+html[light-mode="light"] h1,
+html[light-mode="light"] h2,
+html[light-mode="light"] h3,
+html[light-mode="light"] h4,
+html[light-mode="light"] h5,
+html[light-mode="light"] h6,
+html[light-mode="light"] .section-title,
+html[light-mode="light"] .hero-title-name {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .section-desc,
+html[light-mode="light"] .hero-intro-lead,
+html[light-mode="light"] p {
+  color: #475569 !important;
+}
+
+html[light-mode="light"] .hero-subtitle-headline {
+  color: #0284c7 !important;
+}
+
+html[light-mode="light"] .hero-status-pill {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(2, 132, 199, 0.3) !important;
+  color: #0284c7 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[light-mode="light"] .hero-rotating-box {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(2, 132, 199, 0.25) !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[light-mode="light"] .hero-rotating-box span:first-child {
+  color: #0d9488 !important;
+}
+
+/* Hero Avatar Showcase in Light Mode */
+html[light-mode="light"] .avatar-glow-ring {
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.2) 0%, rgba(99, 102, 241, 0.12) 50%, transparent 70%) !important;
+}
+
+html[light-mode="light"] .avatar-circle-wrapper {
+  background: #ffffff !important;
+  border-color: rgba(2, 132, 199, 0.4) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1), 0 0 25px rgba(2, 132, 199, 0.2) !important;
+}
+
+html[light-mode="light"] .hero-zone-reaction {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(2, 132, 199, 0.35) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 0 10px rgba(2, 132, 199, 0.15) !important;
+}
+
+html[light-mode="light"] .reaction-text {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .hero-interactive-cue {
+  color: #64748b !important;
+}
+
+/* Hero Coding Terminal in Light Mode */
+html[light-mode="light"] .hero-code-terminal {
+  background: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12), 0 0 20px rgba(2, 132, 199, 0.08) !important;
+}
+
+html[light-mode="light"] .terminal-titlebar {
+  background: #0f172a !important;
+}
+
+html[light-mode="light"] .terminal-code-body {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+/* Interest Badges */
+html[light-mode="light"] .interest-badge {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #334155 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+html[light-mode="light"] .interest-badge:hover {
+  background: rgba(2, 132, 199, 0.08) !important;
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
+}
+
+/* Cards (Projects, Achievements, Features) */
+html[light-mode="light"] .featured-project-card,
+html[light-mode="light"] .achievement-mini-card,
+html[light-mode="light"] .interactive-tilt-card,
+html[light-mode="light"] .card,
+html[light-mode="light"] .edu-timeline-card,
+html[light-mode="light"] .certificate-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06) !important;
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .featured-project-card:hover,
+html[light-mode="light"] .achievement-mini-card:hover,
+html[light-mode="light"] .interactive-tilt-card:hover {
+  border-color: rgba(2, 132, 199, 0.45) !important;
+  box-shadow: 0 15px 35px rgba(2, 132, 199, 0.15) !important;
+}
+
+html[light-mode="light"] .card-body h3,
+html[light-mode="light"] .card-body h4,
+html[light-mode="light"] .card-body h5,
+html[light-mode="light"] .achievement-mini-card h5 {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .card-body p,
+html[light-mode="light"] .card-body span,
+html[light-mode="light"] .achievement-mini-card p {
+  color: #475569 !important;
+}
+
+/* Interactive CLI Terminal in Light Mode */
+html[light-mode="light"] .cli-terminal-window {
+  background: #0f172a !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15), 0 0 25px rgba(2, 132, 199, 0.1) !important;
+}
+
+html[light-mode="light"] .cli-screen {
+  background: #090e1a !important;
+  color: #e2e8f0 !important;
+}
+
+html[light-mode="light"] .cli-prompt-line {
+  background: #060b14 !important;
+}
+
+html[light-mode="light"] .cli-quick-commands {
+  background: #0c1222 !important;
+}
+
+/* Skills Constellation Wrapper in Light Mode */
+html[light-mode="light"] .constellation-wrapper {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06) !important;
+}
+
+html[light-mode="light"] .constellation-hint-pill {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #475569 !important;
+}
+
+html[light-mode="light"] .constellation-detail-panel {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(2, 132, 199, 0.4) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .constellation-detail-panel h4 {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .constellation-detail-panel p {
+  color: #475569 !important;
+}
+
+/* Buttons in Light Mode */
+html[light-mode="light"] .magnetic-btn-primary {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35) !important;
+}
+
+html[light-mode="light"] .magnetic-btn-secondary {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(15, 23, 42, 0.15) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[light-mode="light"] .magnetic-btn-secondary:hover {
+  background: #f8fafc !important;
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
+}
+
+html[light-mode="light"] .magnetic-btn-outline {
+  background: transparent !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.2) !important;
+}
+
+html[light-mode="light"] .magnetic-btn-outline:hover {
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
+  background: rgba(2, 132, 199, 0.06) !important;
+}
+
+/* Social Icon Buttons */
+html[light-mode="light"] .social-button-custom {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #334155 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[light-mode="light"] .social-button-custom:hover {
+  color: #ffffff !important;
+}
+
+/* Contact Section & Cards in Light Mode */
+html[light-mode="light"] .contact-section-wrapper {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
+  border-top-color: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .contact-main-heading {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .contact-main-subtitle {
+  color: #475569 !important;
+}
+
+html[light-mode="light"] .social-contact-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04) !important;
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .social-contact-card:hover {
+  border-color: #0284c7 !important;
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.15) !important;
+}
+
+html[light-mode="light"] .social-contact-details h5 {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .social-contact-details p {
+  color: #64748b !important;
+}
+
+html[light-mode="light"] .contact-form-glass-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06) !important;
+}
+
+html[light-mode="light"] .contact-form-glass-card h5 {
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .contact-form-glass-card label {
+  color: #334155 !important;
+}
+
+html[light-mode="light"] .contact-form-glass-card .form-control {
+  background: #f8fafc !important;
+  border: 1px solid rgba(15, 23, 42, 0.15) !important;
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .contact-form-glass-card .form-control:focus {
+  background: #ffffff !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.2) !important;
+}
+
+html[light-mode="light"] .footer-bio-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06) !important;
+  color: #0f172a !important;
+}
+
+html[light-mode="light"] .footer-bio-card h4 {
+  color: #0f172a !important;
+}
+
+/* Scroll To Top Button */
+html[light-mode="light"] #btnScrollToTop {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35) !important;
+}
