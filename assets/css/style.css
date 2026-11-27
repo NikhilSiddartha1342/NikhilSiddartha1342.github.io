@@ -935,75 +935,77 @@ form {
 }
 
 
-/* to make the navbar open full screen on mobile */
+/* Mobile Navbar Drawer & Navigation Fixes */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: rgba(11, 15, 25, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin-top: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  }
+
+  #navbar-content {
+    margin-top: 0 !important;
+    height: auto !important;
+    max-height: 80vh;
+    overflow-y: auto;
+    text-align: center;
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 1.05rem !important;
+    padding: 10px 16px !important;
+    display: inline-block;
+  }
+
+  .nav-resume-btn {
+    margin: 8px auto !important;
+    display: inline-flex !important;
+  }
+
+  .dark_toggler {
+    margin: 12px auto 6px auto !important;
+    display: inline-block !important;
+  }
+}
 
 @media (max-width: 768px) {
-  .collapse navbar-collapse {
-      display: flex;
-      justify-content: center;
-  }
   .footer {
-      padding-top: 10px;
-  }
-  #navbar-content {
-      margin-top: -200px;
-      height: 120vh;
-      text-align: center;
-      transform: translateY(25%);
+    padding-top: 10px;
   }
   #btnScrollToTop {
-      display: none;
+    display: none;
   }
 }
 
 @media (max-width: 414px) {
-  .collapse navbar-collapse {
-      display: flex;
-      justify-content: center;
-  }
-  #navbar-content {
-      margin-top: -180px;
-      height: 120vh;
-      text-align: center;
-      transform: translateY(25%);
-  }
   #btnScrollToTop {
-      display: none;
+    display: none;
   }
 }
 
 @media (max-width: 375px) {
-  .collapse navbar-collapse {
-      display: flex;
-      justify-content: center;
-  }
-  #navbar-content {
-      margin-top: -180px;
-      height: 120vh;
-      text-align: center;
-      transform: translateY(25%);
-  }
   #btnScrollToTop {
-      display: none;
+    display: none;
   }
 }
 
 @media (max-width: 320px) {
-  .collapse navbar-collapse {
-      display: flex;
-      justify-content: center;
-  }
-  #navbar-content {
-      margin-top: -140px;
-      height: 130vh;
-      text-align: center;
-      transform: translateY(25%);
-  }
   .footer {
-      margin-top: 6rem;
+    margin-top: 6rem;
   }
   #btnScrollToTop {
-      display: none;
+    display: none;
   }
 }
 

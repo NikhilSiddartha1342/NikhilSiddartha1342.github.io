@@ -688,21 +688,28 @@
 .cli-quick-commands {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
   padding: 10px 18px;
   background: #090e1a;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .cli-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(30, 41, 59, 0.6);
   border: 1px solid rgba(56, 189, 248, 0.2);
   color: #7dd3fc;
-  font-size: 0.78rem;
-  padding: 3px 10px;
-  border-radius: 4px;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
+  width: auto;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .cli-quick-chip:hover {

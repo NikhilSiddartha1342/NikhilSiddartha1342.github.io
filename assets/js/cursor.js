@@ -1,5 +1,10 @@
 /* Custom cursor controller */
 (function () {
+  // Disable immediately on mobile / touch devices
+  if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 992) {
+    return;
+  }
+
   var dot     = document.querySelector(".cursor-dot");
   var outline = document.querySelector(".cursor-dot-outline");
 

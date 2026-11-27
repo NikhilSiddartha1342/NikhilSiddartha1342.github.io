@@ -198,7 +198,7 @@ let footer = $(`
                 <textarea id="textArea" name="message" class="form-control" rows="4" placeholder="Hello Nikhil, I would like to discuss..." required></textarea>
                 <div class="invalid-feedback">Please enter your message.</div>
               </div>
-              <button id="lnch" type="submit" class="btn btn-info btn-block py-2 font-weight-bold" style="background: linear-gradient(135deg, #0284c7, #2563eb); border: none; border-radius: 8px;">
+              <button id="lnch" type="submit" class="btn btn-info btn-block contact-submit-btn font-weight-bold">
                 <i class="fas fa-paper-plane mr-2"></i>Send Message via Email Client
               </button>
             </form>
@@ -374,6 +374,19 @@ $(function () {
     let href = $(this).attr("href");
     if (href === currentPath || (currentPath === "" && href === "index.html")) {
       $(this).addClass("current-link");
+    }
+  });
+
+  // Toggle hamburger active class on click
+  $(".navbar-toggler").on("click", function () {
+    $(this).find(".hamburger").toggleClass("is-active");
+  });
+
+  // Auto-collapse navbar on mobile after clicking a link
+  $(".navbar-nav a.nav-link, .nav-resume-btn").on("click", function () {
+    if ($(".navbar-collapse").hasClass("show")) {
+      $(".navbar-collapse").collapse("hide");
+      $(".hamburger").removeClass("is-active");
     }
   });
 });

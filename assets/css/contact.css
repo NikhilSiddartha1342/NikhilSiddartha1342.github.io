@@ -131,6 +131,43 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
+.contact-submit-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  min-height: 48px;
+  padding: 12px 20px !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.4 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+  border: none !important;
+  color: #ffffff !important;
+  text-align: center;
+  white-space: normal !important;
+  word-break: normal !important;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+  color: #ffffff !important;
+}
+
+@media (max-width: 576px) {
+  .contact-form-glass-card {
+    padding: 20px 16px;
+  }
+  .contact-submit-btn {
+    font-size: 0.9rem !important;
+    padding: 10px 14px !important;
+  }
+}
+
 .contact-form-glass-card .form-control {
   background: rgba(30, 41, 59, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.12);
