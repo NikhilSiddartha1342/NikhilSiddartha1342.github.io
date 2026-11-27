@@ -342,13 +342,26 @@ let upArrow = $(`
 $(document).ready(function () {
   updateColorOfSwiperBullets(localStorage.getItem("lightMode"));
 
-  $(window).scroll(function () {
-    if ($(window).scrollTop() < 300) {
-      $("#btnScrollToTop").css("visibility", "hidden").css("opacity", "0");
-    } else {
-      $("#btnScrollToTop").css("visibility", "visible").css("opacity", "1");
+  let scrollBtnTicking = false;
+  window.addEventListener("scroll", function () {
+    if (!scrollBtnTicking) {
+      requestAnimationFrame(function () {
+        const top = window.pageYOffset || document.documentElement.scrollTop;
+        const btn = document.getElementById("btnScrollToTop");
+        if (btn) {
+          if (top < 300) {
+            btn.style.visibility = "hidden";
+            btn.style.opacity = "0";
+          } else {
+            btn.style.visibility = "visible";
+            btn.style.opacity = "1";
+          }
+        }
+        scrollBtnTicking = false;
+      });
+      scrollBtnTicking = true;
     }
-  });
+  }, { passive: true });
 });
 
 // Function to scroll smoothly to top

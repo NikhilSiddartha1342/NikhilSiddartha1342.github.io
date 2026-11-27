@@ -16,6 +16,29 @@
   var endY = window.innerHeight / 2;
   var cursorVisible = false;
 
+  /* Smooth-follow animation for the outline ring (pause when idle) */
+  var isAnimating = false;
+  function animate() {
+    var dx = endX - _x;
+    var dy = endY - _y;
+    _x += dx / delay;
+    _y += dy / delay;
+    outline.style.transform = "translate3d(" + (_x) + "px, " + (_y) + "px, 0) translate(-50%, -50%)";
+
+    if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) {
+      requestAnimationFrame(animate);
+    } else {
+      isAnimating = false;
+    }
+  }
+
+  function startAnimation() {
+    if (!isAnimating) {
+      isAnimating = true;
+      requestAnimationFrame(animate);
+    }
+  }
+
   /* Position dot immediately on mouse move (clientX = fixed coords) */
   document.addEventListener("mousemove", function (e) {
     if (!cursorVisible) {
@@ -27,7 +50,8 @@
     endY = e.clientY;
     dot.style.left = endX + "px";
     dot.style.top  = endY + "px";
-  });
+    startAnimation();
+  }, { passive: true });
 
   /* Hide when cursor leaves the browser window */
   document.addEventListener("mouseleave", function () {
@@ -65,13 +89,6 @@
     }
   });
 
-  /* Smooth-follow animation for the outline ring */
-  function animate() {
-    _x += (endX - _x) / delay;
-    _y += (endY - _y) / delay;
-    outline.style.left = _x + "px";
-    outline.style.top  = _y + "px";
-    requestAnimationFrame(animate);
-  }
-  animate();
+  /* Mouse movement triggers smooth follow */
+  startAnimation();
 })();

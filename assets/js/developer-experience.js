@@ -19,16 +19,23 @@
      1. CURSOR SPOTLIGHT & SCROLL PROGRESS
      ========================================================================== */
   function initSpotlightAndScroll() {
-    // Scroll progress bar
+    // Scroll progress bar with passive listener & RAF throttle
     const progressBar = document.createElement("div");
     progressBar.className = "scroll-progress-bar";
     document.body.appendChild(progressBar);
 
+    let scrollTicking = false;
     window.addEventListener("scroll", function () {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-      progressBar.style.width = scrolled + "%";
+      if (!scrollTicking) {
+        requestAnimationFrame(function () {
+          const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+          progressBar.style.width = scrolled + "%";
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
     }, { passive: true });
 
     if (prefersReducedMotion || window.innerWidth < 992) return;
@@ -42,20 +49,28 @@
     let mouseY = window.innerHeight / 2;
     let posX = mouseX;
     let posY = mouseY;
+    let spotlightActive = false;
 
     window.addEventListener("mousemove", function (e) {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      if (!spotlightActive) {
+        spotlightActive = true;
+        requestAnimationFrame(renderSpotlight);
+      }
     }, { passive: true });
 
     function renderSpotlight() {
       posX += (mouseX - posX) * 0.15;
       posY += (mouseY - posY) * 0.15;
-      spotlight.style.left = posX + "px";
-      spotlight.style.top = posY + "px";
-      requestAnimationFrame(renderSpotlight);
+      spotlight.style.transform = "translate3d(" + (posX - 300) + "px, " + (posY - 300) + "px, 0)";
+
+      if (Math.abs(mouseX - posX) > 0.5 || Math.abs(mouseY - posY) > 0.5) {
+        requestAnimationFrame(renderSpotlight);
+      } else {
+        spotlightActive = false;
+      }
     }
-    requestAnimationFrame(renderSpotlight);
   }
 
   /* ==========================================================================
@@ -163,7 +178,13 @@
       if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 992) {
         setZoneState("center", "Hey, welcome to my workspace!", "none");
       } else {
-        heroSection.addEventListener("mousemove", (e) => {
+      let heroMoveTicking = false;
+      heroSection.addEventListener("mousemove", (e) => {
+        if (heroMoveTicking) return;
+        heroMoveTicking = true;
+
+        requestAnimationFrame(() => {
+          heroMoveTicking = false;
           const rect = heroSection.getBoundingClientRect();
           const relativeX = (e.clientX - rect.left) / rect.width;
 
@@ -188,6 +209,7 @@
             setZoneState("default", defaultMessage, "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)");
           }, 2600);
         });
+      }, { passive: true });
 
         heroSection.addEventListener("mouseleave", () => {
           if (revertTimeout) clearTimeout(revertTimeout);
@@ -207,29 +229,37 @@
 
     cards.forEach(card => {
       let isHovered = false;
+      let tiltTicking = false;
 
       card.addEventListener("mouseenter", function () {
         isHovered = true;
       });
 
       card.addEventListener("mousemove", function (e) {
-        if (!isHovered) return;
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
+        if (!isHovered || tiltTicking) return;
+        tiltTicking = true;
 
-        const rotateX = ((y - centerY) / centerY) * -7; // max 7 deg
-        const rotateY = ((x - centerX) / centerX) * 7;
+        requestAnimationFrame(() => {
+          tiltTicking = false;
+          if (!isHovered) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
 
-        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-        card.style.setProperty("--mouse-x", `${(x / rect.width) * 100}%`);
-        card.style.setProperty("--mouse-y", `${(y / rect.height) * 100}%`);
-      });
+          const rotateX = ((y - centerY) / centerY) * -6; // max 6 deg
+          const rotateY = ((x - centerX) / centerX) * 6;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          card.style.setProperty("--mouse-x", `${(x / rect.width) * 100}%`);
+          card.style.setProperty("--mouse-y", `${(y / rect.height) * 100}%`);
+        });
+      }, { passive: true });
 
       card.addEventListener("mouseleave", function () {
         isHovered = false;
+        tiltTicking = false;
         card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
       });
     });
@@ -364,8 +394,28 @@
     let hoveredNode = null;
     let selectedNode = null;
 
+    let isConstellationVisible = true;
+    let constellationRafId = null;
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          isConstellationVisible = entry.isIntersecting;
+          if (isConstellationVisible && !constellationRafId) {
+            constellationRafId = requestAnimationFrame(renderConstellation);
+          }
+        });
+      }, { threshold: 0.05 });
+      observer.observe(canvas);
+    }
+
     // Draw Loop
     function renderConstellation() {
+      if (!isConstellationVisible) {
+        constellationRafId = null;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       const center = nodes[0];
@@ -457,9 +507,9 @@
         ctx.restore();
       });
 
-      requestAnimationFrame(renderConstellation);
+      constellationRafId = requestAnimationFrame(renderConstellation);
     }
-    requestAnimationFrame(renderConstellation);
+    constellationRafId = requestAnimationFrame(renderConstellation);
 
     // Mouse Interaction
     const panel = document.getElementById("constellationDetailPanel");

@@ -1,17 +1,18 @@
-/* ---- particles.js config for modern dark developer theme ---- */
+/* ---- particles.js config for modern dark developer theme (Performance Optimized) ---- */
 
 if (typeof particlesJS !== "undefined" && document.getElementById("particles-js")) {
+  const isMobile = window.innerWidth < 768;
   particlesJS("particles-js", {
     particles: {
       number: {
-        value: 75,
+        value: isMobile ? 22 : 40,
         density: {
           enable: true,
-          value_area: 800,
+          value_area: 900,
         },
       },
       color: {
-        value: ["#38bdf8", "#818cf8", "#60a5fa", "#3b82f6", "#a855f7"],
+        value: ["#38bdf8", "#818cf8", "#60a5fa"],
       },
       shape: {
         type: "circle",
@@ -21,44 +22,36 @@ if (typeof particlesJS !== "undefined" && document.getElementById("particles-js"
         },
       },
       opacity: {
-        value: 0.6,
-        random: true,
+        value: 0.5,
+        random: false,
         anim: {
-          enable: true,
-          speed: 0.8,
-          opacity_min: 0.2,
-          sync: false,
+          enable: false,
         },
       },
       size: {
-        value: 3.5,
+        value: 3,
         random: true,
         anim: {
-          enable: true,
-          speed: 2,
-          size_min: 1,
-          sync: false,
+          enable: false,
         },
       },
       line_linked: {
         enable: true,
-        distance: 140,
+        distance: 130,
         color: "#38bdf8",
-        opacity: 0.25,
-        width: 1.2,
+        opacity: 0.2,
+        width: 1,
       },
       move: {
         enable: true,
-        speed: 2.2,
+        speed: 1.4,
         direction: "none",
         random: false,
         straight: false,
         out_mode: "out",
         bounce: false,
         attract: {
-          enable: true,
-          rotateX: 600,
-          rotateY: 1200,
+          enable: false,
         },
       },
     },
@@ -66,28 +59,24 @@ if (typeof particlesJS !== "undefined" && document.getElementById("particles-js"
       detect_on: "canvas",
       events: {
         onhover: {
-          enable: true,
+          enable: !isMobile,
           mode: "grab",
         },
         onclick: {
-          enable: true,
-          mode: "push",
+          enable: false,
         },
         resize: true,
       },
       modes: {
         grab: {
-          distance: 140,
+          distance: 120,
           line_linked: {
-            opacity: 0.5,
+            opacity: 0.4,
           },
-        },
-        push: {
-          particles_nb: 3,
         },
       },
     },
-    retina_detect: true,
+    retina_detect: false,
   });
 }
 
