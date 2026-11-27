@@ -87,6 +87,8 @@
     grid-template-columns: 1fr;
     gap: 35px;
     text-align: center;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 }
 

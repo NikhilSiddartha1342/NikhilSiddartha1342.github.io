@@ -189,27 +189,47 @@ html {
 */
 
 .hamburger_wrapper {
-  float: right;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(30, 41, 59, 0.7) !important;
+  border: 1px solid rgba(56, 189, 248, 0.4) !important;
+  border-radius: 8px !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+.hamburger_wrapper:hover,
+.hamburger_wrapper:focus {
+  background: rgba(56, 189, 248, 0.18) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4) !important;
 }
 
 .hamburger {
-  width: 2.5em;
-  height: 2em;
-  font-size: 11px;
+  width: 22px;
+  height: 16px;
   cursor: pointer;
   position: relative;
+  display: block;
 }
 
 .first,
 .second,
 .third {
   position: absolute;
-  background-color: rgba(0, 0, 0, 0.85);
-  height: .45em;
+  background-color: #38bdf8 !important;
+  height: 2.5px;
   width: 100%;
-  float: left;
-  border-radius: 2px;
-  transition: all .35s ease-in-out;
+  left: 0;
+  border-radius: 3px;
+  transition: all .3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
 }
 
 .first {
@@ -217,27 +237,25 @@ html {
 }
 
 .is-active .first {
-  transform-origin: .167em .33em;
-  transform: rotate(45deg) translate(0.167em, -0.25em);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .second {
   top: 50%;
-  margin-top: -.25em;
+  transform: translateY(-50%);
 }
 
 .is-active .second {
   opacity: 0;
-  transform: translateX(8em)
+  transform: translateX(10px);
 }
 
 .third {
   bottom: 0px;
-  transform-origin: .25em -0.33em;
 }
 
 .is-active .third {
-  transform: rotate(-45deg) translate(-0.167em, 0.083em);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .navbar-brand {
@@ -247,10 +265,15 @@ html {
 }
 
 .navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
   color: #000000;
   background-color: #fff;
-  z-index: 10000;  /* above particles (z-index: 1), content (z-index: 2), and cursor (z-index: 99999 is handled separately) */
-  box-shadow: 0 2px 2px rgb(230, 230, 230);
+  z-index: 10000 !important;  /* persistent top navigation above all content */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 /* Dark Mode toggle switch button */
@@ -322,7 +345,8 @@ color: #ffffff !important;
 .dark-theme .first,
 .dark-theme .second,
 .dark-theme .third {
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: #38bdf8 !important;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
 }
 .dsc{
    box-shadow:   2px 5px 5px 0px rgb(130 216 251), 
@@ -462,16 +486,15 @@ html[light-mode="light"] .navbar-brand:hover{
 
 .navbar-toggler {
   position: relative;
-  display: flex;
+  display: flex !important;
   justify-content: center;
   align-items: center;
   cursor: pointer;
   transition: all .2s ease-in-out;
-  border-color: white;
-  border: none;
-  outline: none;
-  padding: 0;
-  margin: 1.25rem 1rem;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .line {
@@ -933,6 +956,27 @@ form {
 
 /* Mobile Navbar Drawer & Navigation Fixes */
 @media (max-width: 991.98px) {
+  .navbar {
+    padding: 10px 16px !important;
+  }
+
+  .navbar-brand {
+    font-size: 1.15rem !important;
+    max-width: calc(100% - 60px);
+  }
+
+  .brand-name {
+    font-size: 1rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navbar-toggler {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+
   .navbar-collapse {
     background: rgba(11, 15, 25, 0.98);
     backdrop-filter: blur(16px);
