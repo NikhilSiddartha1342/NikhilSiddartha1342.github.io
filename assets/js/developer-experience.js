@@ -161,7 +161,7 @@
 
       // On touch / small screens: Lock to welcoming center state
       if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 992) {
-        setZoneState("center", "Hey, welcome to my workspace! Explore my work below", "none");
+        setZoneState("center", "Hey, welcome to my workspace!", "none");
       } else {
         heroSection.addEventListener("mousemove", (e) => {
           const rect = heroSection.getBoundingClientRect();

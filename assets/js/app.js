@@ -69,7 +69,7 @@ let header = $(`
 // Contact Section & Footer Component
 let footer = $(`
 <footer class="footer sticky-bottom contact-section-wrapper" id="contact">
-  <div class="py-5 px-3 px-md-5">
+  <div class="py-5 px-3 px-md-4" style="overflow-x: hidden; width: 100%;">
     <div class="container text-center mb-5">
       <h2 class="contact-main-heading">Let's <span class="highlight-accent">Connect</span></h2>
       <p class="contact-main-subtitle">
