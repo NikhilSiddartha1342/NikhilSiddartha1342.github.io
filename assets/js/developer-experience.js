@@ -127,6 +127,74 @@
       }
       setTimeout(typeLine, 600);
     }
+
+    // C. 3-Zone Hero Interactive Cursor Experience (Sri Tech Interactive Guide)
+    const heroSection = document.querySelector(".hero-section");
+    const avatarWrapper = document.getElementById("heroAvatarWrapper");
+    const reactionBadge = document.getElementById("heroZoneReaction");
+    const reactionText = document.getElementById("heroReactionText");
+
+    if (heroSection && avatarWrapper && reactionBadge && reactionText) {
+      const defaultMessage = "Interactive Engineer • Code. Design. Deploy.";
+      let currentZone = "default";
+      let revertTimeout = null;
+
+      const setZoneState = (zone, text, transformStyle) => {
+        if (currentZone === zone) return;
+        currentZone = zone;
+
+        reactionBadge.classList.remove("zone-left", "zone-center", "zone-right");
+        if (zone !== "default") {
+          reactionBadge.classList.add("zone-" + zone);
+        }
+
+        reactionText.style.opacity = "0";
+        setTimeout(() => {
+          reactionText.textContent = text;
+          reactionText.style.opacity = "1";
+        }, 120);
+
+        if (!prefersReducedMotion && avatarWrapper) {
+          avatarWrapper.style.transform = transformStyle;
+        }
+      };
+
+      // On touch / small screens: Lock to welcoming center state
+      if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 992) {
+        setZoneState("center", "Hey, welcome to my workspace! Explore my work below", "none");
+      } else {
+        heroSection.addEventListener("mousemove", (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          const relativeX = (e.clientX - rect.left) / rect.width;
+
+          if (revertTimeout) {
+            clearTimeout(revertTimeout);
+            revertTimeout = null;
+          }
+
+          if (relativeX < 0.35) {
+            // LEFT ZONE: Inquisitive left look
+            setZoneState("left", "Anyone here on the left? Checking backend services", "perspective(900px) rotateY(-8deg) rotateX(2deg) translateY(-4px)");
+          } else if (relativeX > 0.65) {
+            // RIGHT ZONE: Exploring systems
+            setZoneState("right", "Exploring systems on the right? Full-stack telemetry ready", "perspective(900px) rotateY(8deg) rotateX(2deg) translateY(-4px)");
+          } else {
+            // CENTER ZONE: Main Greeting moment
+            setZoneState("center", "Hey, it's you! Welcome to my engineering portfolio", "perspective(900px) rotateY(0deg) rotateX(-2deg) translateY(-6px) scale(1.03)");
+          }
+
+          // Return smoothly to default after 2.5s of no movement (as specified in PDF guide)
+          revertTimeout = setTimeout(() => {
+            setZoneState("default", defaultMessage, "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)");
+          }, 2600);
+        });
+
+        heroSection.addEventListener("mouseleave", () => {
+          if (revertTimeout) clearTimeout(revertTimeout);
+          setZoneState("default", defaultMessage, "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)");
+        });
+      }
+    }
   }
 
   /* ==========================================================================

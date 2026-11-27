@@ -133,28 +133,29 @@
 
 .contact-submit-btn {
   display: flex !important;
-  align-items: center;
-  justify-content: center;
+  align-items: center !important;
+  justify-content: center !important;
   width: 100% !important;
-  min-height: 48px;
-  padding: 12px 20px !important;
+  height: auto !important;
+  min-height: 52px !important;
+  padding: 14px 24px !important;
   font-weight: 700 !important;
-  font-size: 0.95rem !important;
+  font-size: 1rem !important;
   line-height: 1.4 !important;
-  border-radius: 8px !important;
+  border-radius: 12px !important;
   background: linear-gradient(135deg, #0284c7, #2563eb) !important;
   border: none !important;
   color: #ffffff !important;
-  text-align: center;
+  text-align: center !important;
   white-space: normal !important;
   word-break: normal !important;
-  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .contact-submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.55) !important;
   color: #ffffff !important;
 }
 

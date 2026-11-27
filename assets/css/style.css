@@ -112,7 +112,11 @@ body {
 }
 
 
-/* Scroll to Top button */
+/*
+---------------------------------------
+ SCROLL TO TOP BUTTON
+---------------------------------------
+*/
 
 #btnScrollToTop {
   width: 44px;
@@ -127,24 +131,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: fixed;
+  outline: none;
+  bottom: 24px;
+  right: 20px;
 }
 #btnScrollToTop:hover {
   background: #38bdf8;
   color: #0b0f19;
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(56, 189, 248, 0.5);
-}
-  margin: 8px;
-  border: none;
-  border-radius: 50%;
-  box-shadow: 2px 5px 5px rgba(0, 0, 0, 0.3);
-  text-decoration: none;
-  position: fixed;
-  outline: none;
-  bottom: 10px;
-  right: 10px;
-  animation: up 1.5s infinite;
-  -webkit-animation: up 1.5s infinite;
 }
 
 
@@ -1024,91 +1020,45 @@ Send button micro animation
 ----------------------------
 */
 
-#main {
-  position: relative;
-  margin-left: 4rem;
-  width: 270px;
-  
-}
- button{
-width: 15rem;
-height: 2.5rem;
-outline: none;
-}
-#lnch :hover{
-    cursor: pointer;
-    outline: none;
-    
-}
-#lnch {
-  font-size: 25px;
-  color: #fff;
-  line-height: 1;
-  /* padding: 20px 25px; */
-  text-align: center;
-  border-radius: 50px;
-  border-style: none;
-  transition: 0.5s ease background-color, 0.5s ease box-shadow;
-  background: #bb86fc;
-}
-#lnch_btn {
-  position: absolute;
-  top: 0px;
-  right: 0;
-  font-size: 22px;
-  line-height: 1;
-  color: #fff;
- padding: 10px 50px;
-  cursor: pointer;
-  transition: 0.3s ease transform;
-}
-#lnch.launching {
-  background-color: #f39c12;
-  box-shadow: 0 10px 20px -6px #f39c12;
-}
-#lnch_btn.launching {
-  transform: rotateZ(-90deg);
-  animation: shake 0.3s ease 0.5s infinite;
-}
-@keyframes shake {
-  10%,
-  90% {
-    transform: translate3d(-1px, 0, 0) rotateZ(-90deg);
-  }
-  20%,
-  80% {
-    transform: translate3d(1px, 0, 0) rotateZ(-90deg);
-  }
-  30%,
-  50%,
-  70% {
-    transform: translate3d(-1px, 0, 0) rotateZ(-90deg);
-  }
-  40%,
-  60% {
-    transform: translate3d(1px, 0, 0) rotateZ(-90deg);
-  }
+/*
+----------------------------
+Send button modern styling
+----------------------------
+*/
+
+#lnch.contact-submit-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 52px !important;
+  padding: 14px 24px !important;
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  text-align: center !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4) !important;
+  transition: all 0.25s ease !important;
+  cursor: pointer !important;
 }
 
-#lnch.launched {
-  background-color: #27ae60;
-  box-shadow: 0 10px 20px -6px #27ae60;
+#lnch.contact-submit-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #1d4ed8) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.55) !important;
+  color: #ffffff !important;
 }
 
-#lnch_btn.launched {
-  transform: rotateZ(-90deg);
-  animation: moveUp 1s ease 0s forwards;
-}
-@keyframes moveUp {
-  0% {
-    margin-top: 0;
-    transform: scale(1) rotateZ(-90deg);
-  }
-  100% {
-    color: #ff1f5a;
-    margin-top: -100px;
-    transform: scale(0) rotateZ(-90deg);
-  }
+#lnch.contact-submit-btn:active {
+  transform: translateY(0) !important;
 }
 
 /* ========================================================
