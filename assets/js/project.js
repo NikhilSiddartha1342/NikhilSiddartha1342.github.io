@@ -23,7 +23,7 @@ const projects = [
     ],
     category: "AI",
     Githublink: "https://github.com/NikhilSiddartha1342/Racan-Ai",
-    Previewlink: "https://racan-ai-rho.vercel.app/"
+    Previewlink: "https://racan-ai-one.vercel.app/"
   },
   {
     id: "awareon",

@@ -36,7 +36,7 @@
 
 | Project | Core Domain & Tech Stack | Architecture & Description | Links |
 | :--- | :--- | :--- | :--- |
-| **Racan-AI** | Next.js, Node.js, Tailwind, AI APIs | Multimodal AI fashion stylist providing personalized outfit recommendations and visual outfit creation. | [Live Demo](https://racan-ai-rho.vercel.app/) • [GitHub](https://github.com/NikhilSiddartha1342/Racan-Ai) |
+| **Racan-AI** | Next.js, Node.js, Tailwind, AI APIs | Multimodal AI fashion stylist providing personalized outfit recommendations and visual outfit creation. | [Live Demo](https://racan-ai-one.vercel.app/) • [GitHub](https://github.com/NikhilSiddartha1342/Racan-Ai) |
 | **Awareon** | Python, OpenCV, MediaPipe, EAR, MAR | Real-time computer vision driver fatigue detection computing eye aspect ratio (EAR), mouth aspect ratio (MAR), and PERCLOS metrics. | [GitHub](https://github.com/NikhilSiddartha1342/Awareon) |
 | **PrivaStram** | Python, FastAPI, React, Privacy Tech | Real-time multimodal streaming privacy shield applying facial redaction, PII scrubbing, and differential privacy buffers. | [GitHub](https://github.com/NikhilSiddartha1342/PrivaStram) |
 | **ShaktiAI** | React, Python, NLP, FastAPI | AI-driven safety response and intelligent emergency dispatch assistant designed for critical threat mitigation. | [GitHub](https://github.com/NikhilSiddartha1342/ShaktiAI) |
